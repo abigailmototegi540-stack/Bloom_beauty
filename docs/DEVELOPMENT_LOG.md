@@ -15,3 +15,5 @@ Staff scheduling: weekly per-staff hours and explicit treatment eligibility, see
 Phase 7: add GitHub Actions with PostgreSQL service, backend tests, live overlap smoke test and frontend build; add private Codespaces demo setup. No CI pass claimed until run results observed. Demo database credentials are local only.
 
 Customer feedback: separate customer accounts and sessions, authenticated booking and account-scoped appointment history, category pages, product catalogue (in-studio availability only), sample BWP prices and placeholder social handles. Existing anonymous bookings remain unlinked. Public demo wording removed; portfolio documentation retains disclosure. Migration 003 required. Tests pending; existing smoke test must be adapted to authenticated booking.
+
+Updated live smoke test for customer signup, anonymous booking rejection and authenticated concurrent booking. Execution pending.
