@@ -21,3 +21,5 @@ Updated live smoke test for customer signup, anonymous booking rejection and aut
 Customer feedback: add per-item provisional external image references with category fallback, separate outlined profile/login and signup links, visible password guidance, opt-in private Codespaces test customer (never production). Image accuracy, availability and licensing not verified; signup failure requires actual error or logs. Test account not created until startup opt-in runs.
 
 Mobile feedback: removed separate header signup link; registration remains accessible from login form. Catalogue image mismatch reported; image review pending.
+
+Reported Origin not allowed on customer login/signup. Shared exact-origin validation now recognizes the current Codespace port 5173 hostname in non-production, with explicit production origin retained. Startup prints configured origin. Runtime verification pending.

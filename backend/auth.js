@@ -1,3 +1,4 @@
+import {allowedOrigin} from './origin.js';
 import {randomBytes,createHash,scrypt as scryptCb,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 const scrypt=promisify(scryptCb);
@@ -9,7 +10,7 @@ export async function passwordHash(password,salt=randomBytes(16).toString('hex')
 export async function verifyPassword(password,stored){if(typeof stored!=='string'||! /^[a-f0-9]{32}:[a-f0-9]{128}$/.test(stored))return false;const [salt,key]=stored.split(':');return timingSafeEqual(Buffer.from(key,'hex'),await scrypt(password,salt,64));}
 function token(req){return (req.headers.cookie||'').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1)||'';}
 export function registerAuth(app,db){
- app.use('/api/admin',(req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)){const origin=req.get('origin');const expected=process.env.APP_ORIGIN||'http://localhost:5173';if(origin!==expected)return res.status(403).json({error:'Origin not allowed'});}next();});
+ app.use('/api/admin',(req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)){const origin=req.get('origin');const expected=process.env.APP_ORIGIN||'http://localhost:5173';if(!allowedOrigin(req))return res.status(403).json({error:'Origin not allowed'});}next();});
  app.post('/api/admin/login',async(req,res)=>{
  const {username,password}=req.body||{};if(typeof username!=='string'||username.length>100||typeof password!=='string'||password.length>256||!password)return res.status(400).json({error:'Invalid credentials'});
  const {rows}=await db.query('SELECT id,password_hash FROM admin_users WHERE username=$1 AND active',[username]);
