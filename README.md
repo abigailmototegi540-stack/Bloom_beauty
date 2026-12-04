@@ -5,3 +5,5 @@ Create an empty PostgreSQL database bloom_beauty; run database/schema.sql once t
 
 ## Administrator setup
 Run database/migrations/001_admin_auth.sql once after schema.sql. Set APP_ORIGIN to the exact frontend origin (default http://localhost:5173). From backend, securely supply NEW_ADMIN_PASSWORD via environment and run node scripts/create-admin.js owner; unset the password afterwards. Open /admin and sign in. Production requires HTTPS, NODE_ENV=production, exact APP_ORIGIN and same-origin reverse proxy. Rate limits are single-process; shared limits, proxy configuration, expired session cleanup, deployment review and tests remain pending.
+
+Run database/migrations/002_staff_schedule.sql after seed and migration 001. Staff schedules and treatment eligibility can be edited in admin; existing future pending/confirmed bookings block schedule changes. Reports show monthly appointment counts and completed treatment value, not payments.

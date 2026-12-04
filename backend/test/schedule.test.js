@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {scheduledWindow} from '../schedule.js';import {slotsFor} from '../booking.js';
+test('staff hours override defaults and missing hours close the day',()=>{const w=scheduledWindow('2027-01-02',{},{opens:'10:00:00',closes:'12:00:00'});assert.deepEqual(slotsFor(w,60,[],0),['10:00','10:30','11:00']);assert.deepEqual(slotsFor(scheduledWindow('2027-01-02',{},null),60,[],0),[]);});

@@ -1,3 +1,4 @@
+import {registerSchedule} from './schedule.js';
 import {registerAuth} from './auth.js';
 import {limiter} from './limits.js';
 import {registerAdmin} from './admin.js';
@@ -32,6 +33,7 @@ export function createApp(express, helmet, db) {
   registerBooking(app,db);
   registerAuth(app,db);
   registerAdmin(app,db);
+  registerSchedule(app,db);
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {
     if (err.type==='entity.parse.failed') return res.status(400).json({error:'Invalid JSON'});
