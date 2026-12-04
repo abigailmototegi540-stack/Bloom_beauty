@@ -1,0 +1,10 @@
+import 'dotenv/config';
+import express from 'express';
+import helmet from 'helmet';
+import pg from 'pg';
+import {createApp} from './app.js';
+const pool = new pg.Pool({connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 3000, statement_timeout: 5000});
+pool.on('error', err => console.error('Idle database connection failed:', err.code || 'unknown'));
+const app = createApp(express, helmet, pool);
+const server = app.listen(Number(process.env.PORT || 3001), '127.0.0.1', () => console.log('Bloom API listening'));
+for (const signal of ['SIGINT','SIGTERM']) process.once(signal, () => server.close(() => pool.end().finally(() => process.exit(0))));
