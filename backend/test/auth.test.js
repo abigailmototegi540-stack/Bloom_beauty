@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {passwordHash,verifyPassword} from '../auth.js';
+test('password hashing uses random salt and verifies credentials',async()=>{const a=await passwordHash('example-long-password'),b=await passwordHash('example-long-password');assert.notEqual(a,b);assert.equal(await verifyPassword('example-long-password',a),true);assert.equal(await verifyPassword('wrong',a),false);assert.equal(await verifyPassword('wrong','invalid'),false);});

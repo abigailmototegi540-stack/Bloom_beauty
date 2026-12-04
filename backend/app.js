@@ -1,3 +1,5 @@
+import {registerAuth} from './auth.js';
+import {limiter} from './limits.js';
 import {registerAdmin} from './admin.js';
 import {registerBooking} from './booking.js';
 export function createApp(express, helmet, db) {
@@ -25,7 +27,10 @@ export function createApp(express, helmet, db) {
     const {rows} = await db.query('SELECT id,name FROM staff WHERE active ORDER BY name,id');
     res.json({data:rows});
   });
+  app.post('/api/appointments',limiter(10,3600000));
+  app.post('/api/admin/login',limiter(8,900000));
   registerBooking(app,db);
+  registerAuth(app,db);
   registerAdmin(app,db);
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {
