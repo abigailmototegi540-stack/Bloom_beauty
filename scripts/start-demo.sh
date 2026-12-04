@@ -7,7 +7,10 @@ fi
 docker start bloom-demo-db >/dev/null
 until docker exec bloom-demo-db pg_isready -U bloom -d bloom_demo >/dev/null 2>&1; do sleep 2; done
 if [[ "$(docker exec bloom-demo-db psql -U bloom -d bloom_demo -Atc "SELECT to_regclass('public.services') IS NOT NULL")" == f ]]; then
- for f in database/schema.sql database/seed.sql database/migrations/*.sql; do docker exec -i bloom-demo-db psql -U bloom -d bloom_demo -v ON_ERROR_STOP=1 < "$f"; done
+ for f in database/schema.sql database/seed.sql database/migrations/001_admin_auth.sql database/migrations/002_staff_schedule.sql; do docker exec -i bloom-demo-db psql -U bloom -d bloom_demo -v ON_ERROR_STOP=1 < "$f"; done
+fi
+if [[ "$(docker exec bloom-demo-db psql -U bloom -d bloom_demo -Atc "SELECT to_regclass('public.customer_accounts') IS NOT NULL")" == f ]]; then
+ docker exec -i bloom-demo-db psql -U bloom -d bloom_demo -v ON_ERROR_STOP=1 < database/migrations/003_customer_catalogue.sql
 fi
 export DATABASE_URL=postgresql://bloom:bloom-local-demo@127.0.0.1:5432/bloom_demo
 export APP_ORIGIN="https://${CODESPACE_NAME}-5173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"

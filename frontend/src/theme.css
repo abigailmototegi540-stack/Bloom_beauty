@@ -23,3 +23,5 @@ body:has(.admin){background:radial-gradient(ellipse at 100% 0%,#ced5bf 0 15%,tra
 .admin-records article{border-left:4px solid var(--botanical)}.admin-tabs button[aria-pressed=true]{background:#294a36;box-shadow:0 0 0 2px var(--botanical)}
 .admin article button{background:var(--mist);color:#294a36;border:1px solid #78917d;border-radius:6px;cursor:pointer}
 .admin article button:disabled{opacity:.5;cursor:not-allowed}
+
+.category-page{padding:4rem 6%;min-height:60vh;background:#F3F2EE}.category-page h1{color:#365C46}.category-page article{padding:1.2rem;background:white;border-radius:12px;border-bottom:3px solid #8DA193}.services a:focus-visible{outline:3px solid #365C46}.booking-form{margin-inline:auto}

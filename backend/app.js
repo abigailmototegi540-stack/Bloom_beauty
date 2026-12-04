@@ -1,3 +1,4 @@
+import {registerCustomer} from './customer-auth.js';
 import {registerSchedule} from './schedule.js';
 import {registerAuth} from './auth.js';
 import {limiter} from './limits.js';
@@ -14,7 +15,7 @@ export function createApp(express, helmet, db) {
     catch { res.status(503).json({status:'unavailable'}); }
   });
   app.get('/api/services', async (_req,res) => {
-    const {rows} = await db.query('SELECT id,name,price,duration_minutes FROM services WHERE active ORDER BY name,id');
+    const {rows} = await db.query('SELECT id,name,price,duration_minutes,category FROM services WHERE active ORDER BY name,id');
     res.json({data:rows});
   });
   app.get('/api/services/:id', async (req,res) => {
@@ -30,6 +31,8 @@ export function createApp(express, helmet, db) {
   });
   app.post('/api/appointments',limiter(10,3600000));
   app.post('/api/admin/login',limiter(8,900000));
+  app.get('/api/products',async(req,res)=>{const {rows}=await db.query('SELECT id,name,category,price FROM products ORDER BY name');res.json({data:rows});});
+  registerCustomer(app,db);
   registerBooking(app,db);
   registerAuth(app,db);
   registerAdmin(app,db);

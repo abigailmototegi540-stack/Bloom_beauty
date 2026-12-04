@@ -1,0 +1,14 @@
+BEGIN;
+CREATE TABLE customer_accounts(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,name text NOT NULL,email text UNIQUE NOT NULL,password_hash text NOT NULL);
+CREATE TABLE customer_sessions(token_hash text PRIMARY KEY,account_id bigint NOT NULL REFERENCES customer_accounts ON DELETE CASCADE,expires_at timestamptz NOT NULL);
+ALTER TABLE customers ADD COLUMN account_id bigint REFERENCES customer_accounts;
+ALTER TABLE services ADD COLUMN category text NOT NULL DEFAULT 'facial';
+UPDATE services SET category='nails' WHERE name='Classic manicure';
+UPDATE services SET category='hair' WHERE name='Hair styling';
+INSERT INTO services(name,price,duration_minutes,category) VALUES ('Knotless braids',450,180,'hair'),('Silk press',350,90,'hair'),('Wash and blow dry',180,60,'hair'),('Deep conditioning',250,60,'hair'),('Gel manicure',250,60,'nails'),('Pedicure',220,60,'nails'),('Hydrating facial',400,60,'facial'),('Deep cleansing facial',450,75,'facial') ON CONFLICT(name) DO NOTHING;
+INSERT INTO staff_services SELECT t.id,s.id FROM staff t CROSS JOIN services s WHERE (t.name='Demo stylist' AND s.category='hair') OR (t.name='Demo beauty therapist' AND s.category IN ('facial','nails')) ON CONFLICT DO NOTHING;
+UPDATE staff SET name='Hair stylist' WHERE name='Demo stylist';
+UPDATE staff SET name='Beauty therapist' WHERE name='Demo beauty therapist';
+CREATE TABLE products(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,name text NOT NULL,category text NOT NULL,price numeric(10,2) NOT NULL CHECK(price>=0));
+INSERT INTO products(name,category,price) VALUES ('Moisturising shampoo','hair-products',120),('Nourishing conditioner','hair-products',135),('Hair oil','hair-products',95),('Gentle cleanser','skin-products',150),('Hydrating moisturiser','skin-products',180),('Daily sunscreen SPF 50','skin-products',220);
+COMMIT;
