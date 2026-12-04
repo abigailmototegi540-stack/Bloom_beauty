@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {limiter} from '../limits.js';
+test('rate limiter rejects excess requests and isolates clients',()=>{const limit=limiter(2,60000);let passed=0,status=0;const res={set(){},status(n){status=n;return this},json(){}};const next=()=>passed++;limit({ip:'a'},res,next);limit({ip:'a'},res,next);limit({ip:'a'},res,next);assert.equal(status,429);limit({ip:'b'},res,next);assert.equal(passed,3);});

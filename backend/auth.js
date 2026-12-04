@@ -15,6 +15,9 @@ export function registerAuth(app,db){
  const {rows}=await db.query('SELECT id,password_hash FROM admin_users WHERE username=$1 AND active',[username]);
  const valid=await verifyPassword(password,rows[0]?.password_hash||'0'.repeat(32)+':'+ '0'.repeat(128));
  if(!valid||!rows.length)return res.status(401).json({error:'Invalid credentials'});
+ await db.query('DELETE FROM admin_sessions WHERE expires_at<=now()');
+ const previous=token(req);
+ if(/^[a-f0-9]{64}$/.test(previous))await db.query('DELETE FROM admin_sessions WHERE token_hash=$1',[hash(previous)]);
  const secret=randomBytes(32).toString('hex');
  await db.query("INSERT INTO admin_sessions(token_hash,admin_id,expires_at) VALUES($1,$2,now()+interval '8 hours')",[hash(secret),rows[0].id]);
  res.cookie(cookieName,secret,{...options(),maxAge:8*3600000});res.json({data:{authenticated:true}});
