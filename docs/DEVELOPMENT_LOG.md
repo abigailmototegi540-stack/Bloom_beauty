@@ -11,3 +11,5 @@ Phase 6 initial security: replace temporary bearer token with salted scrypt pass
 Phase 6 follow-up: purge expired sessions on successful login and revoke the previous browser session before issuing a new one. Add rate-limit unit test and end-to-end verification plan. Periodic cleanup, distributed rate limits, staff schedules and reporting still pending. Tests not executed.
 
 Staff scheduling: weekly per-staff hours and explicit treatment eligibility, seeded fictional roles; schedule edits and booking creation lock the same staff row, edits blocked while future active bookings exist. Monthly reports use Botswana local appointment month and historical price. Public staff selector still lists all active staff; incompatible choices rejected by API. No leave exceptions or payment tracking yet. Tests added but not executed.
+
+Phase 7: add GitHub Actions with PostgreSQL service, backend tests, live overlap smoke test and frontend build; add private Codespaces demo setup. No CI pass claimed until run results observed. Demo database credentials are local only.

@@ -1,1 +1,1 @@
-import {defineConfig} from 'vite'; export default defineConfig({server:{proxy:{'/api':'http://127.0.0.1:3001'}}});
+import {defineConfig} from 'vite';const host=process.env.CODESPACE_NAME&&process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN?`${process.env.CODESPACE_NAME}-5173.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`:null;export default defineConfig({server:{port:5173,strictPort:true,allowedHosts:host?[host]:[],proxy:{'/api':'http://127.0.0.1:3001'}}});

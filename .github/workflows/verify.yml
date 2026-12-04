@@ -1,0 +1,40 @@
+name: Verify Bloom
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bloom
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: bloom_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://bloom:test-only@localhost:5432/bloom_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Initialize test database
+        run: |
+          for f in database/schema.sql database/seed.sql database/migrations/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+      - name: Backend tests
+        working-directory: backend
+        run: npm install && npm test
+      - name: Live database smoke test
+        working-directory: backend
+        run: node scripts/smoke.js
+      - name: Frontend build
+        working-directory: frontend
+        run: npm install && npm run build
