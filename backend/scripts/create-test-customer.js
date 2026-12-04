@@ -1,0 +1,3 @@
+import pg from 'pg';import {passwordHash} from '../auth.js';
+if(process.env.NODE_ENV==='production'||!process.env.CODESPACE_NAME||!process.env.DATABASE_URL?.endsWith('@127.0.0.1:5432/bloom_demo'))throw Error('Private Codespaces test database only');
+const db=new pg.Pool({connectionString:process.env.DATABASE_URL});try{await db.query('INSERT INTO customer_accounts(name,email,password_hash) VALUES($1,$2,$3) ON CONFLICT(email) DO NOTHING',['Sarah','sarah@example.invalid',await passwordHash('BloomTest2027!Green')]);console.log('Test customer available: sarah@example.invalid');}finally{await db.end();}

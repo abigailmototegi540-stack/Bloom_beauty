@@ -17,3 +17,5 @@ Phase 7: add GitHub Actions with PostgreSQL service, backend tests, live overlap
 Customer feedback: separate customer accounts and sessions, authenticated booking and account-scoped appointment history, category pages, product catalogue (in-studio availability only), sample BWP prices and placeholder social handles. Existing anonymous bookings remain unlinked. Public demo wording removed; portfolio documentation retains disclosure. Migration 003 required. Tests pending; existing smoke test must be adapted to authenticated booking.
 
 Updated live smoke test for customer signup, anonymous booking rejection and authenticated concurrent booking. Execution pending.
+
+Customer feedback: add per-item provisional external image references with category fallback, separate outlined profile/login and signup links, visible password guidance, opt-in private Codespaces test customer (never production). Image accuracy, availability and licensing not verified; signup failure requires actual error or logs. Test account not created until startup opt-in runs.

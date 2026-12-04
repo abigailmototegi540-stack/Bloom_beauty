@@ -20,6 +20,9 @@ if [[ "$(docker exec bloom-demo-db psql -U bloom -d bloom_demo -Atc "SELECT coun
  (cd backend && node scripts/create-admin.js owner)
  unset NEW_ADMIN_PASSWORD
 fi
+if [[ "${BLOOM_TEST_CUSTOMER:-}" == 1 ]]; then
+ (cd backend && node scripts/create-test-customer.js)
+fi
 (cd backend && npm start) &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
