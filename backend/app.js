@@ -1,3 +1,4 @@
+import {registerBooking} from './booking.js';
 export function createApp(express, helmet, db) {
   const app = express();
   app.disable('x-powered-by');
@@ -23,6 +24,7 @@ export function createApp(express, helmet, db) {
     const {rows} = await db.query('SELECT id,name FROM staff WHERE active ORDER BY name,id');
     res.json({data:rows});
   });
+  registerBooking(app,db);
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {
     if (err.type==='entity.parse.failed') return res.status(400).json({error:'Invalid JSON'});

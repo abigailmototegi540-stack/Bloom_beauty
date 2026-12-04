@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {bookingWindow,slotsFor} from '../booking.js';
+const now=Date.parse('2027-01-01T00:00:00Z');
+test('Botswana hours, duration and overlap',()=>{const w=bookingWindow('2027-01-02',now);assert.equal(slotsFor(w,60,[],now).at(-1),'16:00');assert.equal(slotsFor(w,60,[{starts_at:'2027-01-02T07:30:00Z',ends_at:'2027-01-02T08:30:00Z'}],now).includes('09:00'),false);assert.deepEqual(slotsFor(bookingWindow('2027-01-03',now),60,[],now),[]);assert.equal(bookingWindow('2027-02-30',now),null);});
