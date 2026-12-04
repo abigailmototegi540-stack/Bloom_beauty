@@ -1,3 +1,4 @@
+import {registerAdmin} from './admin.js';
 import {registerBooking} from './booking.js';
 export function createApp(express, helmet, db) {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp(express, helmet, db) {
     res.json({data:rows});
   });
   registerBooking(app,db);
+  registerAdmin(app,db);
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {
     if (err.type==='entity.parse.failed') return res.status(400).json({error:'Invalid JSON'});
