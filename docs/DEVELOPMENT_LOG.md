@@ -82,3 +82,5 @@ Hair care catalogue: removed oversized editorial banner and legacy product cards
 
 ## Facial and hair care photography
 Extract seven uploaded JPEGs during build, validate JPEG signatures, replace facial imagery and add four hair care collections with illustrative prices. Retain existing hair care cards. Update homepage category photos. Deployment and visual review pending.
+
+Build fix: accept validated WebP, JPEG or PNG signatures for uploaded JPG-named entries, because the first upload was rejected by the JPEG-only check. Retain size limits. Redeploy to verify.
