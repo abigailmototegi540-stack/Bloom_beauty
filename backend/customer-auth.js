@@ -24,6 +24,6 @@ export function registerCustomer(app,db){
  });
  app.get('/api/customer/me',requireCustomer,(req,res)=>res.json({data:req.customer}));
  app.post('/api/customer/logout',origin,requireCustomer,async(req,res)=>{await db.query('DELETE FROM customer_sessions WHERE token_hash=$1',[hash(token(req))]);res.clearCookie('bloom_customer',opts()).json({data:true});});
- app.get('/api/customer/appointments',requireCustomer,async(req,res)=>{const {rows}=await db.query('SELECT a.id,a.starts_at,a.status,a.price,s.name FROM appointments a JOIN customers c ON c.id=a.customer_id JOIN services s ON s.id=a.service_id WHERE c.account_id=$1 ORDER BY a.starts_at DESC LIMIT 100',[req.customer.id]);res.json({data:rows});});
+ app.get('/api/customer/appointments',requireCustomer,async(req,res)=>{const {rows}=await db.query('SELECT a.id,a.starts_at,a.status,a.price,a.payment_status,s.name FROM appointments a JOIN customers c ON c.id=a.customer_id JOIN services s ON s.id=a.service_id WHERE c.account_id=$1 ORDER BY a.starts_at DESC LIMIT 100',[req.customer.id]);res.json({data:rows});});
  app.post('/api/appointments',origin,requireCustomer);
 }

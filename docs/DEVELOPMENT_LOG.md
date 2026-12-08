@@ -27,3 +27,5 @@ Reported Origin not allowed on customer login/signup. Shared exact-origin valida
 Render deployment: serve built React assets and SPA routes from Express, bind production to all interfaces, derive exact origin from Render URL, permit existing external image host under CSP, and allow longer database wake-up. Neon schema initialized separately. Production testing pending.
 
 Unified login: public account form accepts email or staff username; server verifies both account types and issues role-specific sessions. Admin dashboard loads existing session. Existing API authorization remains enforced. Legacy admin login retained for compatibility. Verification pending.
+
+Simulated checkout: migration 004 records payment status without storing card data. Explicit demo approval required; booking and approval are atomic, server-priced and overlap-protected. Existing appointments remain unpaid. Customer history displays payment status. Smoke request updated. Tests not yet executed.
