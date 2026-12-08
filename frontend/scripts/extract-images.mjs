@@ -12,3 +12,5 @@ if(wanted.size)throw Error('Missing images: '+[...wanted].join(', '));
 }
 extract('bloom-final-images.zip',['bloom-hero.webp','bloom-portrait.webp','bloom-skin.webp','bloom-studio.webp']);
 extract('bloom-service-images.zip',['swirl-cornrows.webp','golden-fulani.webp','skincare-editorial.webp','black-fulani.webp']);
+
+extract('bloom-product-images.zip',['coconut-scrub.webp','lavender-conditioner.webp','curly-collection.webp','mango-scrub.webp','body-care-collection.webp','fruit-scrubs.webp']);
