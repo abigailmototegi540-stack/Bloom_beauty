@@ -41,3 +41,5 @@ Customer self-service cancellation: authenticated, same-origin POST with account
 Cancellation policy revised: free at least 24 hours before start, P20 simulated fee within 24 hours with explicit acceptance. Server computes fee atomically; no real charge. Migration 005 stores fee, history displays it. Tests pending.
 
 Customer profile: account owner can update display name via authenticated same-origin endpoint. Email remains read-only to avoid unverified identity changes. Navigation links to profile. Neon additive migrations 004 and 005 applied successfully before deployment. Runtime verification pending.
+
+Homepage refresh: stronger editorial hero typography, champagne CTA, three pastel benefit panels, rounded service cards and alternating botanical/blush section backgrounds. Existing imagery retained pending verified replacement. No fabricated ratings or testimonials. Visual testing pending.
