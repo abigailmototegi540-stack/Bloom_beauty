@@ -10,7 +10,7 @@ import {registerBooking} from './booking.js';
 export function createApp(express, helmet, db) {
   const app = express();
   app.disable('x-powered-by');
-  app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:","https://images.unsplash.com"],styleSrc:["'self'","'unsafe-inline'"]}}}));
+  app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:",'https://images.unsplash.com','https://images.pexels.com'],styleSrc:["'self'","'unsafe-inline'"]}}}));
   if(process.env.RENDER==='true') app.set('trust proxy',1);
   app.use(express.json({limit:'16kb'}));
   app.get('/api/health', (_req,res) => res.json({status:'ok'}));
