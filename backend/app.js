@@ -43,8 +43,8 @@ export function createApp(express, helmet, db) {
   registerSchedule(app,db);
   if(process.env.NODE_ENV==='production'){
     const dist=fileURLToPath(new URL('../frontend/dist/',import.meta.url));
-    app.use(expressStatic.static(dist));
-    app.get(/^(?!\/api(?:\/|$)).*$/,(_req,res)=>res.sendFile(path.join(dist,'index.html')));
+    app.use(expressStatic.static(dist,{setHeaders(res,file){if(file.endsWith(".html"))res.setHeader("Cache-Control","no-cache, must-revalidate");}}));
+    app.get(/^(?!\/api(?:\/|$)).*$/,(_req,res)=>{res.setHeader('Cache-Control','no-cache, must-revalidate');res.sendFile(path.join(dist,'index.html'));});
   }
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {

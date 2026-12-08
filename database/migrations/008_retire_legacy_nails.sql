@@ -1,0 +1,1 @@
+UPDATE services SET active=false WHERE category='nails' AND name IN ('Classic manicure','Gel manicure','Pedicure');
