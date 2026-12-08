@@ -39,3 +39,5 @@ Dashboard colour refinement: sage, lilac, blush and champagne KPI cards; soft bo
 Customer self-service cancellation: authenticated, same-origin POST with account ownership and future active status checked atomically in SQL. Cancelled appointments release the reserved slot and remain in history; simulated approval remains a historical record, no real refund. UI requires confirmation and updates history. Policy chosen: cancellation allowed until appointment starts. Tests and deployment pending.
 
 Cancellation policy revised: free at least 24 hours before start, P20 simulated fee within 24 hours with explicit acceptance. Server computes fee atomically; no real charge. Migration 005 stores fee, history displays it. Tests pending.
+
+Customer profile: account owner can update display name via authenticated same-origin endpoint. Email remains read-only to avoid unverified identity changes. Navigation links to profile. Neon additive migrations 004 and 005 applied successfully before deployment. Runtime verification pending.
