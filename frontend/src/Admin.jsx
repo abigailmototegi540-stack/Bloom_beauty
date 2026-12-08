@@ -1,13 +1,14 @@
 import Schedule from './Schedule.jsx';
-import React,{useState} from 'react';
+import React,{useState,useEffect} from 'react';
 const money=v=>new Intl.NumberFormat('en-BW',{style:'currency',currency:'BWP'}).format(Number(v));
 const date=v=>new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Gaborone'}).format(new Date(v));
 export default function Admin(){
  const [username,T]=useState(''),[password,P]=useState(''),[data,D]=useState(null),[error,E]=useState(''),[busy,B]=useState(false),[tab,S]=useState('appointments');
  async function request(path,method='GET',body){const r=await fetch('/api/admin/'+path,{method,headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j.data;}
  async function load(){B(true);E('');try{const keys=['summary','appointments','customers','services','staff','schedules','reports'];const values=await Promise.all(keys.map(k=>request(k)));D(Object.fromEntries(keys.map((k,i)=>[k,values[i]])));}catch(e){D(null);E(e.message);}finally{B(false);}}
+ useEffect(()=>{load();},[]);
  async function login(){B(true);E('');try{await request('login','POST',{username,password});P('');await load();}catch(e){E(e.message);}finally{B(false);}}
- async function logout(){try{await request('logout','POST');D(null);T('');P('');E('');}catch(e){E(e.message);}}
+ async function logout(){try{await request('logout','POST');location.assign('/');}catch(e){E(e.message);}}
  async function change(id,status){B(true);try{await request('appointments/'+id,'PATCH',{status});await load();}catch(e){E(e.message);}finally{B(false);}}
  async function saveSchedule(id,body){B(true);try{await request('schedules/'+id,'PUT',body);await load();}catch(e){E(e.message);}finally{B(false);}}
  async function save(e,id){e.preventDefault();const f=new FormData(e.currentTarget);B(true);try{await request('services/'+id,'PATCH',{price:f.get('price'),duration_minutes:Number(f.get('duration')),active:f.get('active')==='on'});await load();}catch(e){E(e.message);}finally{B(false);}}
