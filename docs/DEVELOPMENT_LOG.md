@@ -29,3 +29,5 @@ Render deployment: serve built React assets and SPA routes from Express, bind pr
 Unified login: public account form accepts email or staff username; server verifies both account types and issues role-specific sessions. Admin dashboard loads existing session. Existing API authorization remains enforced. Legacy admin login retained for compatibility. Verification pending.
 
 Simulated checkout: migration 004 records payment status without storing card data. Explicit demo approval required; booking and approval are atomic, server-priced and overlap-protected. Existing appointments remain unpaid. Customer history displays payment status. Smoke request updated. Tests not yet executed.
+
+Catalogue UI refinement: preserve botanical palette, introduce consistent portrait crops, rounded cards, subtle shadows and reduced-motion support. User approved editorial African hair and luxury skincare references, requested more refined nail imagery (milky pink, French tips, spa pedicure). Actual photo replacement remains pending source and visual verification; no unverified new URLs added. No live deployment yet.
