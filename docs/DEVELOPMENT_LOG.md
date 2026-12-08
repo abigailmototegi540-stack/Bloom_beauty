@@ -31,3 +31,5 @@ Unified login: public account form accepts email or staff username; server verif
 Simulated checkout: migration 004 records payment status without storing card data. Explicit demo approval required; booking and approval are atomic, server-priced and overlap-protected. Existing appointments remain unpaid. Customer history displays payment status. Smoke request updated. Tests not yet executed.
 
 Catalogue UI refinement: preserve botanical palette, introduce consistent portrait crops, rounded cards, subtle shadows and reduced-motion support. User approved editorial African hair and luxury skincare references, requested more refined nail imagery (milky pink, French tips, spa pedicure). Actual photo replacement remains pending source and visual verification; no unverified new URLs added. No live deployment yet.
+
+Customer dashboard: added upcoming/history/all filters, booking reference, Botswana time, demo payment labels and summary counts for the latest 100 records. Admin dashboard: added appointment status bar indicators, retaining existing management tabs. No real revenue implied. Photo replacement still pending verified assets. Tests pending.
