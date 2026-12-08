@@ -33,3 +33,5 @@ Simulated checkout: migration 004 records payment status without storing card da
 Catalogue UI refinement: preserve botanical palette, introduce consistent portrait crops, rounded cards, subtle shadows and reduced-motion support. User approved editorial African hair and luxury skincare references, requested more refined nail imagery (milky pink, French tips, spa pedicure). Actual photo replacement remains pending source and visual verification; no unverified new URLs added. No live deployment yet.
 
 Customer dashboard: added upcoming/history/all filters, booking reference, Botswana time, demo payment labels and summary counts for the latest 100 records. Admin dashboard: added appointment status bar indicators, retaining existing management tabs. No real revenue implied. Photo replacement still pending verified assets. Tests pending.
+
+Dashboard colour refinement: sage, lilac, blush and champagne KPI cards; soft botanical background gradients; colour-coded status labels with explicit text; appointment history accent borders and chart colours. Preserves Bloom identity and avoids relying on colour alone. Visual and runtime verification pending.
