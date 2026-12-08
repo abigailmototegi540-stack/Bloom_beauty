@@ -14,3 +14,5 @@ extract('bloom-final-images.zip',['bloom-hero.webp','bloom-portrait.webp','bloom
 extract('bloom-service-images.zip',['swirl-cornrows.webp','golden-fulani.webp','skincare-editorial.webp','black-fulani.webp']);
 
 extract('bloom-product-images.zip',['coconut-scrub.webp','lavender-conditioner.webp','curly-collection.webp','mango-scrub.webp','body-care-collection.webp','fruit-scrubs.webp']);
+
+extract('bloom-nail-images.zip',["blue-floral-nails.webp","gold-french-nails.webp","peach-floral-nails.webp","matching-mani-pedi.webp"]);
