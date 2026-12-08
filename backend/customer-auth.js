@@ -24,11 +24,11 @@ export function registerCustomer(app,db){
  });
  app.get('/api/customer/me',requireCustomer,(req,res)=>res.json({data:req.customer}));
  app.post('/api/customer/logout',origin,requireCustomer,async(req,res)=>{await db.query('DELETE FROM customer_sessions WHERE token_hash=$1',[hash(token(req))]);res.clearCookie('bloom_customer',opts()).json({data:true});});
- app.get('/api/customer/appointments',requireCustomer,async(req,res)=>{const {rows}=await db.query('SELECT a.id,a.starts_at,a.status,a.price,a.payment_status,s.name FROM appointments a JOIN customers c ON c.id=a.customer_id JOIN services s ON s.id=a.service_id WHERE c.account_id=$1 ORDER BY a.starts_at DESC LIMIT 100',[req.customer.id]);res.json({data:rows});});
+ app.get('/api/customer/appointments',requireCustomer,async(req,res)=>{const {rows}=await db.query('SELECT a.id,a.starts_at,a.status,a.price,a.payment_status,a.cancellation_fee,s.name FROM appointments a JOIN customers c ON c.id=a.customer_id JOIN services s ON s.id=a.service_id WHERE c.account_id=$1 ORDER BY a.starts_at DESC LIMIT 100',[req.customer.id]);res.json({data:rows});});
  app.post('/api/customer/appointments/:id/cancel',origin,requireCustomer,async(req,res)=>{
  const id=req.params.id;if(!/^[1-9][0-9]{0,18}$/.test(id)||BigInt(id)>9223372036854775807n)return res.status(400).json({error:'Invalid appointment'});
- const {rows}=await db.query("UPDATE appointments a SET status='cancelled' FROM customers c WHERE a.customer_id=c.id AND c.account_id=$1 AND a.id=$2 AND a.starts_at>now() AND a.status IN ('pending','confirmed') RETURNING a.id,a.status",[req.customer.id,id]);
- if(!rows.length)return res.status(409).json({error:'Appointment cannot be cancelled'});
+ const {rows}=await db.query("UPDATE appointments a SET status='cancelled', cancellation_fee=CASE WHEN a.starts_at<now()+interval '24 hours' THEN 20 ELSE 0 END FROM customers c WHERE a.customer_id=c.id AND c.account_id=$1 AND a.id=$2 AND a.starts_at>now() AND a.status IN ('pending','confirmed') AND (a.starts_at>=now()+interval '24 hours' OR $3::boolean) RETURNING a.id,a.status,a.cancellation_fee",[req.customer.id,id,req.body?.acceptFee===true]);
+ if(!rows.length)return res.status(409).json({error:'Appointment cannot be cancelled without accepting any applicable P20 demo fee'});
  res.json({data:rows[0]});
  });
  app.post('/api/appointments',origin,requireCustomer);
