@@ -4,7 +4,7 @@ import React,{useState,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import Booking from './Booking.jsx';
 import './theme.css';
-const photos={hero:'/images/bloom-hero.webp',portrait:'/images/bloom-portrait.webp',facial:'https://images.pexels.com/photos/5240815/pexels-photo-5240815.jpeg?auto=compress&cs=tinysrgb&w=1600',nails:'/images/gold-french-nails.webp',hair:'/images/black-fulani.webp',studio:'/images/bloom-studio.webp',hairProducts:'/images/curly-collection.webp',skinProducts:'/images/bloom-skin.webp'};
+const photos={hero:'/images/bloom-hero.webp',portrait:'/images/bloom-portrait.webp',facial:'/images/1000007769.jpg',nails:'/images/gold-french-nails.webp',hair:'/images/black-fulani.webp',studio:'/images/bloom-studio.webp',hairProducts:'/images/1000007765.jpg',skinProducts:'/images/bloom-skin.webp'};
 const url=(id,w=1000)=>(id.startsWith('https://')||id.startsWith('/'))?id:'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85';
 function Photo({name,alt}){return <img src={url(photos[name])} alt={alt} loading="lazy" onError={e=>{e.currentTarget.style.objectFit="contain";e.currentTarget.removeAttribute("src")}}/>}
 const treatments=[['facial','Facials','A gentle moment to refresh and restore.'],['nails','Nail care','Thoughtful care, beautifully finished.'],['hair','Hair styling','Find a look that feels like you.'],['hairProducts','Hair care products','Nourish your hair.','hair-products'],['skinProducts','Skin care products','Care for your skin.','skin-products']];

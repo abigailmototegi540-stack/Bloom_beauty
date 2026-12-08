@@ -79,3 +79,6 @@ Replaced public nail catalogue with four owner-uploaded nail designs, matching l
 Retired three legacy nail services without deleting appointment history. Confirmed previous build extracted all four WebP assets. Removed legacy image mappings, added versioned eager nail images and HTML revalidation to reduce stale client display; root cause of reported missing images not yet proven. Live visual verification pending.
 
 Hair care catalogue: removed oversized editorial banner and legacy product cards from public category view; reused uploaded lavender conditioner and curly collection WebP assets as two product cards with descriptions and illustrative prices P135 and P450 respectively. Collection price is a proposed demo value, not supplier-confirmed. Database product records retained; no change to other categories.
+
+## Facial and hair care photography
+Extract seven uploaded JPEGs during build, validate JPEG signatures, replace facial imagery and add four hair care collections with illustrative prices. Retain existing hair care cards. Update homepage category photos. Deployment and visual review pending.
