@@ -35,3 +35,5 @@ Catalogue UI refinement: preserve botanical palette, introduce consistent portra
 Customer dashboard: added upcoming/history/all filters, booking reference, Botswana time, demo payment labels and summary counts for the latest 100 records. Admin dashboard: added appointment status bar indicators, retaining existing management tabs. No real revenue implied. Photo replacement still pending verified assets. Tests pending.
 
 Dashboard colour refinement: sage, lilac, blush and champagne KPI cards; soft botanical background gradients; colour-coded status labels with explicit text; appointment history accent borders and chart colours. Preserves Bloom identity and avoids relying on colour alone. Visual and runtime verification pending.
+
+Customer self-service cancellation: authenticated, same-origin POST with account ownership and future active status checked atomically in SQL. Cancelled appointments release the reserved slot and remain in history; simulated approval remains a historical record, no real refund. UI requires confirmation and updates history. Policy chosen: cancellation allowed until appointment starts. Tests and deployment pending.
