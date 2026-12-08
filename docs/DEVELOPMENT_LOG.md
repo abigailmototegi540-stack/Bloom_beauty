@@ -23,3 +23,5 @@ Customer feedback: add per-item provisional external image references with categ
 Mobile feedback: removed separate header signup link; registration remains accessible from login form. Catalogue image mismatch reported; image review pending.
 
 Reported Origin not allowed on customer login/signup. Shared exact-origin validation now recognizes the current Codespace port 5173 hostname in non-production, with explicit production origin retained. Startup prints configured origin. Runtime verification pending.
+
+Render deployment: serve built React assets and SPA routes from Express, bind production to all interfaces, derive exact origin from Render URL, permit existing external image host under CSP, and allow longer database wake-up. Neon schema initialized separately. Production testing pending.

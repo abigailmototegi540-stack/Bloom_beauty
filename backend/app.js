@@ -1,3 +1,6 @@
+import expressStatic from 'express';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
 import {registerCustomer} from './customer-auth.js';
 import {registerSchedule} from './schedule.js';
 import {registerAuth} from './auth.js';
@@ -7,7 +10,8 @@ import {registerBooking} from './booking.js';
 export function createApp(express, helmet, db) {
   const app = express();
   app.disable('x-powered-by');
-  app.use(helmet());
+  app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'","data:","https://images.unsplash.com"],styleSrc:["'self'","'unsafe-inline'"]}}}));
+  if(process.env.RENDER==='true') app.set('trust proxy',1);
   app.use(express.json({limit:'16kb'}));
   app.get('/api/health', (_req,res) => res.json({status:'ok'}));
   app.get('/api/ready', async (_req,res) => {
@@ -37,6 +41,11 @@ export function createApp(express, helmet, db) {
   registerAuth(app,db);
   registerAdmin(app,db);
   registerSchedule(app,db);
+  if(process.env.NODE_ENV==='production'){
+    const dist=fileURLToPath(new URL('../frontend/dist/',import.meta.url));
+    app.use(expressStatic.static(dist));
+    app.get(/^(?!\/api(?:\/|$)).*$/,(_req,res)=>res.sendFile(path.join(dist,'index.html')));
+  }
   app.use((_req,res) => res.status(404).json({error:'Not found'}));
   app.use((err,_req,res,_next) => {
     if (err.type==='entity.parse.failed') return res.status(400).json({error:'Invalid JSON'});
